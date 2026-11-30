@@ -1,5 +1,5 @@
 [versions]
-agp = "9.5.1"
+agp = "9.5.3"
 androidDesugarJdkLibs = "2.1.5"
 kotlin = "2.4.21"
 detekt = "1.23.8"
@@ -23,9 +23,9 @@ mokoPermissions = "0.20.1"
 composeMultiplatform = "1.12.2"
 navigationevent = "1.1.0"
 composeUnstyled = "2.10.2"
-ktor = "3.6.1"
+ktor = "3.6.2"
 kotlinRetry = "2.0.2"
-kotlinCompileTesting = "0.14.0"
+kotlinCompileTesting = "0.15.0"
 vanniktech = "0.37.0"
 
 [libraries]
