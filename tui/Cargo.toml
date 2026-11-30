@@ -22,15 +22,15 @@ name = "lvm"
 path = "src/main.rs"
 
 [dependencies]
-anyhow = "1.0.104"
-clap = { version = "4.6.8", features = ["derive"] }
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
 directories = "6.0.0"
 quick-xml = "0.42.0"
 ratatui = "0.30.2"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 similar = "3.2.1"
-toml_edit = "0.25.19"
+toml_edit = "0.25.21"
 ureq = "3.5.2"
 
 [dev-dependencies]
