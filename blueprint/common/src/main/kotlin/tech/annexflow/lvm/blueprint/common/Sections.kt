@@ -9,9 +9,9 @@ abstract class AndroidSection {
     abstract val compileSdk: Property<Int>
 
     /**
-     * Minor level of [compileSdk]: 1 with a compileSdk of 37 compiles against 37.1. Unset by default, so the module
-     * compiles against [compileSdk] itself. A minor level belongs to one SDK level, so a module whose [compileSdk]
-     * differs from the build-wide one doesn't take the build-wide minor level.
+     * Minor level of [compileSdk]: 1 with a compileSdk of 37 compiles against 37.1 (the default). Set to 0 to compile
+     * against 37.0. A minor level belongs to one SDK level, so setting a different [compileSdk] without a minor level
+     * leaves it unset.
      */
     abstract val compileSdkMinor: Property<Int>
 

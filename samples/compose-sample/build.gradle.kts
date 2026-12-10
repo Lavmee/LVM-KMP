@@ -14,8 +14,6 @@ lvm {
         ios()
         jvm()
     }
-    // Compose 1.13.0 requires Android API 37.1.
-    android { compileSdkMinor = 1 }
 }
 
 kotlin {

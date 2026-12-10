@@ -25,9 +25,13 @@ class LvmBuildValues internal constructor(values: LvmValues) {
 class AndroidValues internal constructor(values: LvmValues) {
     val compileSdk: Provider<Int> = values.int(LvmKeys.ANDROID_COMPILE_SDK, LvmDefaults.ANDROID_COMPILE_SDK)
 
-    /** Minor level of [compileSdk], such as 1 for 37.1. Absent unless set, so modules compile against [compileSdk] itself. */
+    /**
+     * Minor level of [compileSdk], such as 1 for 37.1. Defaults to [LvmDefaults.ANDROID_COMPILE_SDK_MINOR] while
+     * [compileSdk] is at its default; absent when another [compileSdk] is set without a minor level.
+     */
     val compileSdkMinor: Provider<Int> = values.raw(LvmKeys.ANDROID_COMPILE_SDK_MINOR)
         .map { LvmValueParsing.int(LvmKeys.ANDROID_COMPILE_SDK_MINOR, it) }
+        .orElse(compileSdk.filter { it == LvmDefaults.ANDROID_COMPILE_SDK }.map { LvmDefaults.ANDROID_COMPILE_SDK_MINOR })
 
     val minSdk: Provider<Int> = values.int(LvmKeys.ANDROID_MIN_SDK, LvmDefaults.ANDROID_MIN_SDK)
 

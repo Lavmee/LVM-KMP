@@ -16,11 +16,7 @@ lvm {
         ios()
         jvm()
     }
-    android {
-        namespace = "tech.annexflow.lvm.decompose.compose"
-        // Compose 1.13.0 requires Android API 37.1.
-        compileSdkMinor = 1
-    }
+    android { namespace = "tech.annexflow.lvm.decompose.compose" }
     kotlin { explicitApi = true }
 }
 

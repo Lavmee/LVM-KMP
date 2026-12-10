@@ -133,14 +133,14 @@ fn the_compile_sdk_shows_its_minor_level() {
     let dir = consumer();
     let properties = dir.path().join("gradle.properties");
     let text = fs::read_to_string(&properties).unwrap();
-    fs::write(&properties, text + "lvm.android.compileSdkMinor=1\n").unwrap();
+    fs::write(&properties, text + "lvm.android.compileSdkMinor=2\n").unwrap();
     let mut app = app(dir.path());
     press(&mut app, "2jj/compileSdk\n");
 
     let screen = render(&mut app);
     let line = |key: &str| screen.lines().find(|line| line.contains(&format!("{key} "))).unwrap().to_owned();
-    assert!(line("android.compileSdk").contains(" 37.1 "), "{screen}");
-    assert!(line("android.compileSdkMinor").contains(" 1 "), "{screen}");
+    assert!(line("android.compileSdk").contains(" 37.2 "), "{screen}");
+    assert!(line("android.compileSdkMinor").contains(" 2 "), "{screen}");
 }
 
 #[test]
