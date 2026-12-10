@@ -52,7 +52,7 @@ jobs:
           esac
 
       - name: Install Claude Code
-        run: npm install --global @anthropic-ai/claude-code@2.1.325
+        run: npm install --global @anthropic-ai/claude-code@2.1.341
 
       - name: Validate
         env:
