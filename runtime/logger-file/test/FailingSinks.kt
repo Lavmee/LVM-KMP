@@ -2,8 +2,6 @@ package tech.annexflow.lvm.logger.file
 
 import kotlin.concurrent.atomics.AtomicInt
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
-import kotlin.concurrent.atomics.decrementAndFetch
-import kotlin.concurrent.atomics.incrementAndFetch
 import kotlinx.io.Buffer
 import kotlinx.io.IOException
 import kotlinx.io.RawSink
@@ -28,8 +26,8 @@ class FailingSinks {
         override fun write(source: Buffer, byteCount: Long) {
             // Only the writer's thread writes, so the check and the decrement don't race.
             if (writesToFail.load() > 0) {
-                writesToFail.decrementAndFetch()
-                failures.incrementAndFetch()
+                writesToFail.store(writesToFail.load() - 1)
+                failures.store(failures.load() + 1)
                 throw IOException("the write failed")
             }
             sink.write(source, byteCount)

@@ -7,7 +7,11 @@ plugins {
 
 lvm {
     // The application ID defaults to the namespace.
-    android { namespace = "tech.annexflow.lvm.samples.android" }
+    android {
+        namespace = "tech.annexflow.lvm.samples.android"
+        // Compose 1.13.0 requires Android API 37.1.
+        compileSdkMinor = 1
+    }
     application {
         versionCode = 1
         versionName = "1.0"

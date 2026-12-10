@@ -18,15 +18,6 @@ public final class tech/annexflow/lvm/decompose/compose/ChildSlotOverlayKt {
 	public static final fun ChildSlotOverlay (Lcom/arkivanov/decompose/value/Value;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;ZLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
-public final class tech/annexflow/lvm/decompose/compose/ComposableSingletons$ChildSlotModalBottomSheetKt {
-	public static final field INSTANCE Ltech/annexflow/lvm/decompose/compose/ComposableSingletons$ChildSlotModalBottomSheetKt;
-	public fun <init> ()V
-	public final fun getLambda$-1115188053$tech_annexflow_lvm_lvm_decompose_compose ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-2037575116$tech_annexflow_lvm_lvm_decompose_compose ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$-2107535809$tech_annexflow_lvm_lvm_decompose_compose ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-679883210$tech_annexflow_lvm_lvm_decompose_compose ()Lkotlin/jvm/functions/Function2;
-}
-
 public final class tech/annexflow/lvm/decompose/compose/DecomposeModalBottomSheetOverlayScope {
 	public static final field $stable I
 }

@@ -14,6 +14,8 @@ lvm {
         ios()
         jvm()
     }
+    // Compose 1.13.0 requires Android API 37.1.
+    android { compileSdkMinor = 1 }
 }
 
 kotlin {
@@ -25,10 +27,6 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(libs.compose.ui.test)
-        }
-        jvmTest.dependencies {
-            // Skia for the operating system that runs the tests.
-            implementation(compose.desktop.currentOs)
         }
     }
 }

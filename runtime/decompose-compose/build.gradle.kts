@@ -16,7 +16,11 @@ lvm {
         ios()
         jvm()
     }
-    android { namespace = "tech.annexflow.lvm.decompose.compose" }
+    android {
+        namespace = "tech.annexflow.lvm.decompose.compose"
+        // Compose 1.13.0 requires Android API 37.1.
+        compileSdkMinor = 1
+    }
     kotlin { explicitApi = true }
 }
 
@@ -59,10 +63,6 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.compose.ui.test)
             implementation(libs.navigationevent.compose)
-        }
-        jvmTest.dependencies {
-            // Skia for the operating system that runs the tests.
-            implementation(compose.desktop.currentOs)
         }
     }
 }
