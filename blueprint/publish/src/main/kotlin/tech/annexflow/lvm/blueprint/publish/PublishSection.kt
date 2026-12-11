@@ -21,6 +21,9 @@ abstract class PublishSection @Inject constructor(objects: ObjectFactory) {
     /** Signs the publications. A release can't be published to Maven Central unsigned. */
     abstract val signing: Property<Boolean>
 
+    /** Publishes Kotlin Multiplatform targets other than JVM and Android in a single `.kar.xz` archive. */
+    abstract val kotlinArchive: Property<Boolean>
+
     val license: PomLicense = objects.newInstance(PomLicense::class.java)
     val developer: PomDeveloper = objects.newInstance(PomDeveloper::class.java)
     val scm: PomScm = objects.newInstance(PomScm::class.java)

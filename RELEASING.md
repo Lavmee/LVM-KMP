@@ -52,7 +52,7 @@ The username and password are a Central Portal user token, not your account cred
 
 ## What is published
 
-- The libraries in `runtime/` and the compiler plugin apply `tech.annexflow.lvm.publish`, which publishes each as `lvm-<project name>` with the POM from `gradle.properties`, sources and javadoc jars, signed.
+- The libraries in `runtime/` and the compiler plugin apply `tech.annexflow.lvm.publish`, which publishes each as `lvm-<project name>` with the POM from `gradle.properties`, sources and javadoc jars, signed. Kotlin Multiplatform libraries publish targets other than JVM and Android in a single `.kar.xz` archive via `lvm.publish.kotlinArchive=true` in `gradle.properties`.
 - The blueprint modules apply `lvm.blueprint-publish` from `blueprint/buildSrc`, which does the same with vanniktech's plugin as `lvm-blueprint-<name>`, plus a marker for every plugin ID. Blueprint can't apply its own publish plugin from its sources.
 - `bom/` publishes `lvm-bom`, a Gradle platform with every library and the compiler plugin; `versions/` publishes `lvm-versions`, the catalog of `gradle/libs.versions.toml` plus LVM's libraries, BOM and blueprint plugins.
 - `tui/` is published to crates.io as `lvm-tui`, which installs the `lvm` command. The GitHub Release has the command for macOS, Linux and Windows; see [The lvm command](docs/tui.md).
