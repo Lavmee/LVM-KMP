@@ -1,0 +1,20 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "lvm",
+  "displayName": "LVM",
+  "version": "0.8.0-SNAPSHOT",
+  "description": "Reads, checks, upgrades and creates Gradle builds that use LVM's convention plugins, with the lvm command.",
+  "suggestedPrompts": [
+    "Check this LVM build for issues with /lvm-check",
+    "Upgrade this build to the latest LVM release with /lvm-upgrade",
+    "Add a new Kotlin Multiplatform module to this LVM build with /lvm-new"
+  ],
+  "author": {
+    "name": "Samuel Gagarin",
+    "url": "https://github.com/Lavmee"
+  },
+  "homepage": "https://github.com/Lavmee/LVM-KMP/blob/main/docs/antigravity.md",
+  "repository": "https://github.com/Lavmee/LVM-KMP",
+  "license": "Apache-2.0",
+  "keywords": ["gradle", "kotlin", "multiplatform", "android", "ios", "lvm"]
+}

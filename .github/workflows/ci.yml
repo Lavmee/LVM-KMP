@@ -12,6 +12,9 @@ on:
       # tui/ has its own workflow, tui.yml.
       - 'tui/**'
       - '.github/workflows/tui.yml'
+      # plugin.yml validates antigravity-plugin/ on its own.
+      - 'antigravity-plugin/**'
+      - '.github/workflows/plugin.yml'
   pull_request:
     paths-ignore:
       - '**.md'
@@ -22,6 +25,9 @@ on:
       # tui/ has its own workflow, tui.yml.
       - 'tui/**'
       - '.github/workflows/tui.yml'
+      # plugin.yml validates antigravity-plugin/ on its own.
+      - 'antigravity-plugin/**'
+      - '.github/workflows/plugin.yml'
 
 permissions:
   contents: read

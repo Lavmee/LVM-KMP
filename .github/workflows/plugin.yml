@@ -1,19 +1,22 @@
-name: Claude Code plugin
+name: Plugins
 
-# The marketplace in .claude-plugin/ and the plugin in claude-plugin/. The plugin's version follows VERSION_NAME, so a
-# change to gradle.properties runs this workflow too.
+# The Claude Code marketplace in .claude-plugin/, the Claude Code plugin in claude-plugin/ and the Antigravity plugin
+# in antigravity-plugin/. Both plugins' versions follow VERSION_NAME, so a change to gradle.properties runs this
+# workflow too.
 on:
   push:
     branches: [main]
     paths:
       - '.claude-plugin/**'
       - 'claude-plugin/**'
+      - 'antigravity-plugin/**'
       - 'gradle.properties'
       - '.github/workflows/plugin.yml'
   pull_request:
     paths:
       - '.claude-plugin/**'
       - 'claude-plugin/**'
+      - 'antigravity-plugin/**'
       - 'gradle.properties'
       - '.github/workflows/plugin.yml'
 
@@ -60,3 +63,27 @@ jobs:
         run: |
           claude plugin validate --strict .
           claude plugin validate --strict claude-plugin
+
+  antigravity:
+    name: Antigravity plugin
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the version
+        run: |
+          lvm=$(sed -n 's/^VERSION_NAME=//p' gradle.properties)
+          plugin=$(jq -r .version antigravity-plugin/plugin.json)
+          if [ "$plugin" != "$lvm" ]; then
+            echo "::error::antigravity-plugin/plugin.json has version $plugin, but gradle.properties has VERSION_NAME=$lvm."
+            exit 1
+          fi
+
+      - name: Install Antigravity CLI
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Validate
+        run: agy plugin validate --strict antigravity-plugin

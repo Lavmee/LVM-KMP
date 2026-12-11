@@ -41,6 +41,16 @@ claude plugin validate --strict claude-plugin # the plugin and its skills
 
 The `version` in `claude-plugin/.claude-plugin/plugin.json` must equal `VERSION_NAME`. To try the skills, start Claude Code in a build with LVM with `claude --plugin-dir path/to/claude-plugin`.
 
+## Antigravity plugin
+
+Run this when a change touches `antigravity-plugin/`:
+
+```bash
+agy plugin validate --strict antigravity-plugin
+```
+
+The `version` in `antigravity-plugin/plugin.json` must equal `VERSION_NAME`. To try the skills locally, install the plugin from your checkout with `agy plugin install ./antigravity-plugin`.
+
 ## Requirements
 
 - macOS with Xcode for `./gradlew build`: iOS klibs, frameworks and simulator tests build only there. Blueprint's tests run on any host; CI runs them on Linux for pull requests from forks.
