@@ -60,9 +60,5 @@ kotlin {
             implementation(libs.compose.ui.test)
             implementation(libs.navigationevent.compose)
         }
-        jvmTest.dependencies {
-            // Skia for the operating system that runs the tests.
-            implementation(compose.desktop.currentOs)
-        }
     }
 }

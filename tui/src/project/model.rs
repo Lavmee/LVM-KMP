@@ -559,6 +559,12 @@ fn default_value(key: &Key, script: &ModuleScript, plugins: &[String], context: 
                 key.default.clone()
             }
         }
+        // The default minor level belongs to the default compileSdk.
+        "android.compileSdkMinor" => {
+            let compile_sdk = keys::find("android.compileSdk")?;
+            let build_wide = build_wide_value(compile_sdk, script, plugins, context).0;
+            if build_wide == compile_sdk.default { key.default.clone() } else { None }
+        }
         // A Compose module gets the Compose rules.
         "quality.composeRules" if plugins.iter().any(|p| p.ends_with(".compose")) => Some(Value::Bool(true)),
         // The source repository of the POM follows the project's web page.
@@ -743,6 +749,18 @@ kotlin { sourceSets.commonMain.dependencies { implementation(projects.coreData) 
         let own = shared(&Project::load(root));
         assert_eq!(row(&own, "android.compileSdkMinor").value, None);
         assert_eq!(row(&own, "android.compileSdkMinor").source, Source::Module);
+    }
+
+    #[test]
+    fn the_default_minor_level_applies_only_with_the_default_compile_sdk() {
+        let dir = consumer();
+        let root = dir.path();
+        write(root, "gradle.properties", "lvm.android.compileSdk=36\n");
+        let project = Project::load(root);
+        let shared = project.module(":shared").unwrap();
+
+        assert_eq!(row(shared, "android.compileSdk").value, Some(36.into()));
+        assert_eq!(row(shared, "android.compileSdkMinor").value, None);
     }
 
     #[test]

@@ -33,7 +33,7 @@ class FileLoggerTest {
     @AfterTest
     fun deleteTheRoot() {
         // Best effort: a writer thread may still hold the last file open.
-        runCatching { deleteRecursively(root) }
+        runCatching { deleteRecursively(root) }.getOrElse {}
     }
 
     @Test

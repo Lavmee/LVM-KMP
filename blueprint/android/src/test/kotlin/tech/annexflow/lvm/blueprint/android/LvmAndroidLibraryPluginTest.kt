@@ -107,11 +107,11 @@ class LvmAndroidLibraryPluginTest {
     }
 
     @Test
-    fun `the minor level of the compile SDK reaches AGP, which otherwise uses minor level 0`() {
+    fun `the compile SDK defaults to minor level 1 and can be overridden`() {
         val fixture = libraryFixture(dir, PRINT_COMPILE_SDK)
 
-        assertEquals("android-37.0", compileSdkIn(fixture.build(":core:ui:help").output))
-        assertEquals("android-37.1", compileSdkIn(fixture.build(":core:ui:help", "-Plvm.android.compileSdkMinor=1").output))
+        assertEquals("android-37.1", compileSdkIn(fixture.build(":core:ui:help").output))
+        assertEquals("android-37.0", compileSdkIn(fixture.build(":core:ui:help", "-Plvm.android.compileSdkMinor=0").output))
     }
 
     @Test

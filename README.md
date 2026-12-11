@@ -331,7 +331,7 @@ Every Android module, whichever of these sets it up, takes its SDK levels and na
 | Setting | Default | Effect |
 |---|---|---|
 | `android.compileSdk` | `37` | Compile SDK level |
-| `android.compileSdkMinor` | unset | Minor level of the compile SDK: `compileSdk = 37` with `compileSdkMinor = 1` compiles against 37.1. While it is unset, modules compile against `compileSdk` itself. A module whose own `compileSdk` differs from the build-wide one doesn't take the build-wide minor level |
+| `android.compileSdkMinor` | `1` | Minor level of the compile SDK: defaults to `1` with `compileSdk = 37` (compiles against 37.1). Set to `0` to compile against 37.0. Setting a different `compileSdk` without a minor level leaves it unset |
 | `android.minSdk` | `24` | Minimum SDK level |
 | `android.namespace` | the module's `group` followed by its path | Namespace of the module |
 
@@ -340,7 +340,7 @@ Every Android module, whichever of these sets it up, takes its SDK levels and na
 lvm {
     android {
         compileSdk = 37
-        compileSdkMinor = 1
+        compileSdkMinor = 0
     }
 }
 ```

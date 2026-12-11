@@ -4,6 +4,7 @@ package tech.annexflow.lvm.blueprint.common
 @InternalBlueprintApi
 object LvmDefaults {
     const val ANDROID_COMPILE_SDK: Int = 37
+    const val ANDROID_COMPILE_SDK_MINOR: Int = 1
     const val ANDROID_MIN_SDK: Int = 24
     const val ANDROID_TARGET_SDK: Int = 37
     const val ANDROID_TEST_INSTRUMENTATION_RUNNER: String = "androidx.test.runner.AndroidJUnitRunner"

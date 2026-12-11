@@ -47,7 +47,7 @@ class LvmBuildValuesTest {
     fun `an unset value is its own default`() {
         val values = ProjectBuilder.builder().build().lvmValues
         assertEquals(LvmDefaults.ANDROID_COMPILE_SDK, values.android.compileSdk.get())
-        assertFalse(values.android.compileSdkMinor.isPresent)
+        assertEquals(LvmDefaults.ANDROID_COMPILE_SDK_MINOR, values.android.compileSdkMinor.get())
         assertEquals(LvmDefaults.ANDROID_MIN_SDK, values.android.minSdk.get())
         assertEquals(LvmDefaults.ANDROID_TARGET_SDK, values.android.targetSdk.get())
         assertEquals(LvmDefaults.ANDROID_TEST_INSTRUMENTATION_RUNNER, values.android.testInstrumentationRunner.get())
@@ -59,5 +59,14 @@ class LvmBuildValuesTest {
         assertEquals(LvmDefaults.KOTLIN_EXPLICIT_API, values.kotlin.explicitApi.get())
         assertEquals(LvmDefaults.KOTLIN_TEST_DEPENDENCIES, values.kotlin.testDependencies.get())
         assertEquals(LvmDefaults.KOTLIN_FLAT_LAYOUT, values.kotlin.flatLayout.get())
+    }
+
+    @Test
+    fun `the default minor level of the compile SDK applies only with the default compile SDK`() {
+        val project = ProjectBuilder.builder().build()
+        project.extensions.extraProperties["lvm.android.compileSdk"] = "36"
+        val values = project.lvmValues
+        assertEquals(36, values.android.compileSdk.get())
+        assertFalse(values.android.compileSdkMinor.isPresent)
     }
 }

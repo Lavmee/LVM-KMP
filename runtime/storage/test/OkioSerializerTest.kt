@@ -37,7 +37,7 @@ class OkioSerializerTest {
     fun closeTheStoresAndDeleteTheRoot() {
         jobs.forEach { it.cancel() }
         // Best effort: a store that is still closing may hold its file.
-        runCatching { deleteRecursively(root) }
+        runCatching { deleteRecursively(root) }.getOrElse {}
     }
 
     /** A store stays open until the Job of its context completes; tests cancel it to open the file again. */

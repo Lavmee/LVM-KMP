@@ -26,9 +26,5 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.compose.ui.test)
         }
-        jvmTest.dependencies {
-            // Skia for the operating system that runs the tests.
-            implementation(compose.desktop.currentOs)
-        }
     }
 }

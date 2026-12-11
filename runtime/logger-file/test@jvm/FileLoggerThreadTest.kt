@@ -69,7 +69,7 @@ class FileLoggerThreadTest {
 
         val logging = thread(isDaemon = true) {
             Thread.currentThread().interrupt()
-            runCatching { logger.i(tag = "Test", message = "interrupted line") }.onFailure(failure::set)
+            runCatching { logger.i(tag = "Test", message = "interrupted line") }.getOrElse(failure::set)
             interruptKept.set(Thread.currentThread().isInterrupted)
         }
         check(logging.awaitBlocked()) { "the interrupted log call didn't wait for room in the buffer" }
