@@ -155,9 +155,40 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
+  antigravity-plugin:
+    # Packaged for GitHub Releases with a top-level lvm/ directory.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the version
+        run: |
+          version=$(jq -r .version antigravity-plugin/plugin.json)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag $GITHUB_REF_NAME doesn't match version $version in antigravity-plugin/plugin.json."
+            exit 1
+          fi
+
+      - name: Package
+        run: |
+          archive="lvm-antigravity-plugin-$GITHUB_REF_NAME.zip"
+          mkdir -p dist staging/lvm
+          cp -R antigravity-plugin/. staging/lvm/
+          cp LICENSE staging/lvm/
+          (cd staging && zip -qr "../dist/$archive" lvm)
+          (cd dist && sha256sum "$archive" > "$archive.sha256")
+          rm -r staging
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lvm-antigravity-plugin
+          path: dist/*
+          if-no-files-found: error
+
   github-release:
     # After both builds are on Maven Central, so the release never announces a version that can't be resolved.
-    needs: [libraries, blueprint, tui]
+    needs: [libraries, blueprint, tui, antigravity-plugin]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -168,6 +199,11 @@ jobs:
           pattern: lvm-tui-*
           path: dist
           merge-multiple: true
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: lvm-antigravity-plugin
+          path: dist
 
       - name: Create the release
         run: >-
