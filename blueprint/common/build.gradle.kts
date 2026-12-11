@@ -61,7 +61,7 @@ buildConfig {
         libs.android.desugarJdkLibs.map { "${it.module}:${it.versionConstraint.requiredVersion}" },
     )
     buildConfigField("MIN_GRADLE", "9.6")
-    buildConfigField("MIN_KOTLIN", "2.4.0")
+    buildConfigField("MIN_KOTLIN", "2.5.0")
     buildConfigField("MIN_AGP", "9.4.0")
     // LVM artifacts that blueprint adds to projects, with GROUP and VERSION.
     buildConfigField("MAIN_CONTEXT_ARTIFACT", "lvm-main-context")
