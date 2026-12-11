@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "lvm",
   "displayName": "LVM",
-  "version": "0.8.0-SNAPSHOT",
+  "version": "0.8.0",
   "description": "Reads, checks, upgrades and creates Gradle builds that use LVM's convention plugins, with the lvm command.",
   "suggestedPrompts": [
     "Check this LVM build for issues with /lvm-check",
