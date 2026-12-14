@@ -136,6 +136,41 @@ class LvmPublishPluginTest {
         assertTrue(pom("acme-tool").exists())
     }
 
+    @Test
+    fun `kotlinArchive packs multiplatform publications unless native Kotlin DSL overrides it`() {
+        val fixture = fixture()
+        val archive = dir.resolve("m2/com/example/acme-lib/1.0.0-SNAPSHOT/acme-lib-1.0.0-SNAPSHOT.kar.xz")
+
+        fixture.build(":lib:publishToMavenLocal", repository())
+        assertFalse(archive.exists())
+        assertFalse(pom("acme-lib").readText().contains("<packaging>kar.xz</packaging>"))
+
+        dir.resolve("m2").deleteRecursively()
+        fixture.build(":lib:publishToMavenLocal", repository(), "-Plvm.publish.kotlinArchive=true")
+        assertTrue(archive.isFile)
+        assertContains(pom("acme-lib").readText(), "<packaging>kar.xz</packaging>")
+
+        dir.resolve("m2").deleteRecursively()
+        fixture.file(
+            "lib/build.gradle.kts",
+            library(
+                """
+                kotlin {
+                    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
+                    publishing {
+                        publicationFormat.set(
+                            org.jetbrains.kotlin.gradle.plugin.KotlinPublicationFormat.LEGACY_MULTIPLE_PUBLICATIONS,
+                        )
+                    }
+                }
+                """.trimIndent(),
+            ),
+        )
+        fixture.build(":lib:publishToMavenLocal", repository(), "-Plvm.publish.kotlinArchive=true")
+        assertFalse(archive.exists())
+        assertFalse(pom("acme-lib").readText().contains("<packaging>kar.xz</packaging>"))
+    }
+
     private fun repository(): String = "-Dmaven.repo.local=${dir.resolve("m2").absolutePath}"
 
     private fun pom(artifactId: String, version: String = "1.0.0-SNAPSHOT"): File =

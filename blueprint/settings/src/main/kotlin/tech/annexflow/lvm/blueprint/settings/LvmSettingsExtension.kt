@@ -100,6 +100,7 @@ abstract class LvmSettingsExtension @Inject constructor(objects: ObjectFactory) 
         scalar(LvmKeys.PUBLISH_SCM_CONNECTION, publish.scm.connection)
         scalar(LvmKeys.PUBLISH_SCM_DEVELOPER_CONNECTION, publish.scm.developerConnection)
         scalar(LvmKeys.PUBLISH_SIGNING, publish.signing)
+        scalar(LvmKeys.PUBLISH_KOTLIN_ARCHIVE, publish.kotlinArchive)
         scalar(LvmKeys.PUBLISH_ABI_ENABLED, publish.abi.enabled)
         list(LvmKeys.PUBLISH_ABI_EXCLUDED_NAMES, publish.abi.excludedNames)
         list(LvmKeys.PUBLISH_ABI_EXCLUDED_ANNOTATIONS, publish.abi.excludedAnnotations)
@@ -213,6 +214,9 @@ abstract class PublishDefaults @Inject constructor(objects: ObjectFactory) {
     abstract val description: Property<String>
     abstract val url: Property<String>
     abstract val signing: Property<Boolean>
+
+    /** Publishes Kotlin Multiplatform targets other than JVM and Android in a single `.kar.xz` archive. */
+    abstract val kotlinArchive: Property<Boolean>
 
     val license: PomLicenseDefaults = objects.newInstance(PomLicenseDefaults::class.java)
     val developer: PomDeveloperDefaults = objects.newInstance(PomDeveloperDefaults::class.java)

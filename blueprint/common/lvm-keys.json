@@ -1,5 +1,5 @@
 {
-  "minimums": { "gradle": "9.6", "kotlin": "2.4.0", "agp": "9.4.0" },
+  "minimums": { "gradle": "9.6", "kotlin": "2.5.0", "agp": "9.4.0" },
   "keys": [
     { "key": "android.compileSdk", "type": "int", "default": 37 },
     { "key": "android.compileSdkMinor", "type": "int", "default": 1 },
@@ -39,6 +39,7 @@
     { "key": "publish.scm.connection", "type": "string" },
     { "key": "publish.scm.developerConnection", "type": "string" },
     { "key": "publish.signing", "type": "boolean", "default": true },
+    { "key": "publish.kotlinArchive", "type": "boolean", "default": false },
     { "key": "publish.abi.enabled", "type": "boolean", "default": true, "buildWideOnly": true },
     { "key": "publish.abi.excludedNames", "type": "list", "default": [], "module": "append" },
     { "key": "publish.abi.excludedAnnotations", "type": "list", "default": [], "module": "append" },

@@ -133,6 +133,7 @@ public abstract class tech/annexflow/lvm/blueprint/settings/PublishDefaults {
 	public abstract fun getArtifactIdPrefix ()Lorg/gradle/api/provider/Property;
 	public abstract fun getDescription ()Lorg/gradle/api/provider/Property;
 	public final fun getDeveloper ()Ltech/annexflow/lvm/blueprint/settings/PomDeveloperDefaults;
+	public abstract fun getKotlinArchive ()Lorg/gradle/api/provider/Property;
 	public final fun getLicense ()Ltech/annexflow/lvm/blueprint/settings/PomLicenseDefaults;
 	public final fun getScm ()Ltech/annexflow/lvm/blueprint/settings/PomScmDefaults;
 	public abstract fun getSigning ()Lorg/gradle/api/provider/Property;

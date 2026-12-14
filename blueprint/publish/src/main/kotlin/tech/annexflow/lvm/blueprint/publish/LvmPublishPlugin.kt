@@ -11,10 +11,14 @@ import org.gradle.api.publish.maven.MavenPom
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.publish.maven.tasks.GenerateMavenPom
 import org.gradle.plugins.signing.Sign
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
+import org.jetbrains.kotlin.gradle.plugin.KotlinPublicationFormat
 import tech.annexflow.lvm.blueprint.common.LvmDefaults
 import tech.annexflow.lvm.blueprint.common.LvmKeys
+import tech.annexflow.lvm.blueprint.common.LvmValueParsing
 import tech.annexflow.lvm.blueprint.common.LvmValues
 import tech.annexflow.lvm.blueprint.common.lvm
 import tech.annexflow.lvm.blueprint.common.lvmReport
@@ -55,6 +59,9 @@ class LvmPublishPlugin : Plugin<Project> {
         project.pluginManager.withPlugin("base") {
             project.extensions.getByType(BasePluginExtension::class.java).archivesName.set(artifactId)
         }
+        project.pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
+            configureKotlinArchive(project, section.kotlinArchive)
+        }
         // Kotlin turns ABI validation on when abiValidation is first configured, so the switch is read here.
         if (values.boolean(LvmKeys.PUBLISH_ABI_ENABLED, LvmDefaults.PUBLISH_ABI_ENABLED).get()) {
             project.pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") { configureAbi(project, values, section.abi) }
@@ -73,6 +80,13 @@ class LvmPublishPlugin : Plugin<Project> {
         convention(LvmKeys.PUBLISH_DESCRIPTION, description, values.raw(LvmKeys.PUBLISH_DESCRIPTION))
         convention(LvmKeys.PUBLISH_URL, url, values.raw(LvmKeys.PUBLISH_URL))
         convention(LvmKeys.PUBLISH_SIGNING, signing, values.boolean(LvmKeys.PUBLISH_SIGNING, LvmDefaults.PUBLISH_SIGNING))
+        val nativeKotlinArchive = project.providers.gradleProperty("kotlin.publicationFormat")
+            .map { it.trim() == "KOTLIN_ARCHIVE" }
+        val buildWideKotlinArchive = values.raw(LvmKeys.PUBLISH_KOTLIN_ARCHIVE)
+            .map { LvmValueParsing.boolean(LvmKeys.PUBLISH_KOTLIN_ARCHIVE, it) }
+            .orElse(nativeKotlinArchive)
+            .orElse(LvmDefaults.PUBLISH_KOTLIN_ARCHIVE)
+        convention(LvmKeys.PUBLISH_KOTLIN_ARCHIVE, kotlinArchive, buildWideKotlinArchive)
         convention(LvmKeys.PUBLISH_LICENSE_NAME, license.name, values.raw(LvmKeys.PUBLISH_LICENSE_NAME))
         convention(LvmKeys.PUBLISH_LICENSE_URL, license.url, values.raw(LvmKeys.PUBLISH_LICENSE_URL))
         convention(LvmKeys.PUBLISH_DEVELOPER_ID, developer.id, values.raw(LvmKeys.PUBLISH_DEVELOPER_ID))
@@ -168,6 +182,18 @@ class LvmPublishPlugin : Plugin<Project> {
                         "settings.gradle.kts or of the module."
                 }
             }
+        }
+    }
+
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    private fun configureKotlinArchive(project: Project, kotlinArchive: Property<Boolean>) {
+        project.extensions.configure(KotlinMultiplatformExtension::class.java) {
+            publishing.publicationFormat.convention(
+                kotlinArchive.map { enabled ->
+                    if (enabled) KotlinPublicationFormat.KOTLIN_ARCHIVE
+                    else KotlinPublicationFormat.LEGACY_MULTIPLE_PUBLICATIONS
+                },
+            )
         }
     }
 

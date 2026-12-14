@@ -534,6 +534,7 @@ lvm {
 | `developer { id; name; url }` | none | Developer in the POM. `id` and `name` are required |
 | `scm { url; connection; developerConnection }` | `url`, and `scm:git:<url>.git` for both connections | Source repository in the POM |
 | `signing` | `true` | Signs the publications. Versions that don't end in `-SNAPSHOT` need a key |
+| `kotlinArchive` | `false` | Publishes Kotlin Multiplatform targets other than JVM and Android in a single `.kar.xz` Kotlin Archive. Experimental in Kotlin 2.5 |
 | `abi { enabled }` | `true` | Kotlin's ABI validation. Build-wide only |
 | `abi { excludedNames; excludedAnnotations }` | empty | Classes and members by name, and annotations, whose declarations stay out of the ABI dump |
 
@@ -617,13 +618,13 @@ Apart from `pushNewWithPop` and `activate()`, these functions have the names and
 
 ## Supported versions
 
-LVM requires Gradle 9.6, AGP 9.4 and Kotlin 2.4 or newer. Your project chooses its Gradle, AGP, Kotlin, Compose and detekt versions. LVM is tested with the versions listed in `lvm-versions` and with the Gradle version of its own wrapper.
+LVM requires Gradle 9.6, AGP 9.4 and Kotlin 2.5 or newer. Your project chooses its Gradle, AGP, Kotlin, Compose and detekt versions. LVM is tested with the versions listed in `lvm-versions` and with the Gradle version of its own wrapper.
 
 The minimums are strict on purpose and will stay that way. They follow recent Gradle, AGP and Kotlin releases and move up whenever LVM moves to newer tools; older toolchains are not kept alive. If your project stays on older versions, stay on the LVM release that supports them.
 
 Blueprint checks the Gradle, AGP and Kotlin versions: a version below the minimum fails the build with a clear error, and a version newer than tested produces a warning. For Gradle, that warning comes only from `tech.annexflow.lvm.settings`, once per build; without the settings plugin, the project plugins still enforce the minimum. Compose and detekt versions are not checked.
 
-One exception to choosing your own Kotlin version is `tech.annexflow.lvm.main-context`: its compiler plugin depends on compiler APIs that can change in any Kotlin release, so projects that apply it must use the Kotlin version from `lvm-versions` or a version that differs from it only in the last digit of the patch number. A compiler plugin built with Kotlin 2.4.20 also runs on the bugfix releases 2.4.21 and 2.4.22, with a warning. Any other version, such as 2.4.30 or 2.5.0, fails the build.
+One exception to choosing your own Kotlin version is `tech.annexflow.lvm.main-context`: its compiler plugin depends on compiler APIs that can change in any Kotlin release, so projects that apply it must use the Kotlin version from `lvm-versions` or a version that differs from it only in the last digit of the patch number. A compiler plugin built with Kotlin 2.5.0 also runs on the bugfix releases 2.5.1 and 2.5.2, with a warning. Any other version, such as 2.5.10 or 2.6.0, fails the build.
 
 Blueprint's API for your own convention plugins, described in [Build logic](docs/build-logic.md), stays binary-compatible within a minor version: build logic compiled against 0.2.0 works with every 0.2.x release, and 0.3.0 may change it.
 

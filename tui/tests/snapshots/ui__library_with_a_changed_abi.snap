@@ -1,6 +1,5 @@
 ---
 source: tests/ui.rs
-assertion_line: 490
 expression: render(&mut app)
 ---
 " 1 Overview   2 Modules   3 Tasks   4 Run   5 Doctor   6 Updates   7 Library   8 Compose                    lvm Consumer"
@@ -14,12 +13,12 @@ expression: render(&mut app)
 "│                ││developer.name             missing                default  ││A SNAPSHOT: no key needed to publish.  │"
 "│                ││artifactIdPrefix           -                      default  ││                                       │"
 "│                ││developer.url              -                      default  ││                                       │"
+"│                ││kotlinArchive              false                  default  ││                                       │"
 "│                ││name                       data                   default  ││                                       │"
 "│                ││scm.connection             scm:git:https://exampl default  ││                                       │"
 "│                ││scm.developerConnection    scm:git:https://exampl default  ││                                       │"
 "│                ││scm.url                    https://example.com/da default  ││                                       │"
 "│                ││signing                    true                   default  ││                                       │"
-"│                ││                                                           ││                                       │"
 "│                │└ e edit ───────────────────────────────────────────────────┘└───────────────────────────────────────┘"
 "│                │┌─ ABI changed: 1 line(s) removed, which may break consumers, 1 added ───────────────────────────────┐"
 "│                ││--- api/data.api                                                                                    │"

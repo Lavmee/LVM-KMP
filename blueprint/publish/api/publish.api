@@ -37,6 +37,7 @@ public abstract class tech/annexflow/lvm/blueprint/publish/PublishSection {
 	public final fun getAbi ()Ltech/annexflow/lvm/blueprint/publish/AbiValidation;
 	public abstract fun getDescription ()Lorg/gradle/api/provider/Property;
 	public final fun getDeveloper ()Ltech/annexflow/lvm/blueprint/publish/PomDeveloper;
+	public abstract fun getKotlinArchive ()Lorg/gradle/api/provider/Property;
 	public final fun getLicense ()Ltech/annexflow/lvm/blueprint/publish/PomLicense;
 	public abstract fun getName ()Lorg/gradle/api/provider/Property;
 	public final fun getScm ()Ltech/annexflow/lvm/blueprint/publish/PomScm;
